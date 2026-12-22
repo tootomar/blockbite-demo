@@ -1,0 +1,56 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BlockBite | Offline demo</title><style>body{margin:0;background:#142741;display:grid;place-items:center;min-height:100vh}main{width:min(100vw,177.77vh)}svg{width:100%;height:auto;display:block}g:hover,g:focus{filter:brightness(.91)}</style><main></main><script>const navy='#142741', orange='#F65B19', green='#087562', gray='#51627A', white='#fff',pale='#F1F5F7'
+let step=0,sel=0,qty=[3,12,8],jam=false,controls=[]
+const names=['Thepla duo','Chana crunch','Oats & dates'],sub=['Sealed thepla + pickle','Roasted gram + peanuts','Oat bar + UHT milk'],price=[79,59,89]
+function act(a){
+ if(a==='reset'){step=sel=0;qty=[3,12,8];jam=false}
+ if(a==='start'||a==='back')step=1
+ if(a[0]==='p'&&qty[+a[1]]){sel=+a[1];step=2}
+ if(a==='pay')step=3
+ if(a==='vend'){qty[sel]--;step=4}
+ if(a==='jam'){jam=true;step=8}
+ if(a==='ops')step=5
+ if(a==='search')step=6
+ if(a==='load'){qty[sel]=20;step=7}
+ if(typeof document!=='undefined')document.querySelector('main').innerHTML=render()
+}
+function render(){
+controls=[]
+let s='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 810" width="1440" height="810" font-family="Liberation Sans,Arial,sans-serif">'
+function r(x,y,w,h,c,b=16){s+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+c+'" rx="'+b+'"/>'}
+function t(x,y,str,z=24,c=navy,b=400){s+='<text x="'+x+'" y="'+y+'" font-size="'+z+'" font-weight="'+b+'" fill="'+c+'">'+str.replaceAll('&','&amp;')+'</text>'}
+function btn(y,str,a,c=orange){controls.push([a,1090,y+32]);s+='<g role="button" tabindex="0" aria-label="'+str+'" style="cursor:pointer" onclick="act(\''+a+'\')">';r(870,y,451,62,c,14);t(895,y+40,str,24,white,700);t(1276,y+40,'›',31,white);s+='</g>'}
+function pack(x,y,i,w=62,h=74){r(x,y,w,h,['#FFD074','#92D9B7','#F9A58C'][i],6);r(x+4,y+6,w-8,3,white);r(x+4,y+h-10,w-8,3,white);t(x+9,y+h*.61,['T','C','O'][i],w*.43,navy,700)}
+r(0,0,1440,810,pale,0);r(0,0,1440,96,navy,0);t(55,61,'BlockBite',41,'#FF8950',700);t(263,58,'/   Instamart campus concept',23,white);t(945,58,'OFFLINE SIMULATION',18,'#ADC7D9',700)
+s+='<g role="button" tabindex="0" style="cursor:pointer" onclick="act(\'reset\')">';r(1200,22,183,50,'#30445E');t(1232,55,'Restart demo',20,white);s+='</g>'
+const copy=[
+['11:40 PM   /   BLOCK B','Missed dinner?','Start at the hostel kiosk. Scan the block QR','to see what is inside before paying.'],
+['01    /    LOCAL INVENTORY','Choose a sealed pack.','The machine reports stock by slot.','Each price includes pickup inside the block.'],
+['02    /    CHECKOUT','See the full price.','One pack, one payment. There is no courier','trip or delivery fee on this purchase.'],
+['03    /    AT THE MACHINE','Release one pack.','The kiosk checks a single-use token.','A drop sensor confirms collection status.'],
+['04    /    RECEIPT','Pickup confirmed.','The slot count falls by one. At low stock,','the system flags a refill for the next route.'],
+['05    /    OPERATIONS','Plan the next refill.','The guard reports faults for a fixed stipend.','A trained Instamart partner handles stock.'],
+['06    /    INSTAMART MCP','Check the catalogue.','This simulated search suggests a product.','The store must confirm supply separately.'],
+['07    /    ROUTE COMPLETE','Stock reconciled.','A paid partner checks batch and expiry,','loads the slot and confirms the new count.'],
+['EXCEPTION   /   NO DROP','Protect the student.','A failed drop locks the slot and starts a','refund. The guard only reports the fault.']][step]
+t(60,175,copy[0],21,green,700);t(58,245,copy[1],51,navy,700);t(60,301,copy[2],27);t(60,339,copy[3],27)
+r(60,392,374,360,navy,28);r(81,413,332,51,orange,10);t(103,448,'BlockBite     /     B',27,white,700)
+for(let i=0;i<3;i++){pack(99+i*108,492,i,78,92);t(96+i*108,618,'B'+(i+1)+'   × '+qty[i],19,white,700)}
+r(86,649,320,77,'#06182E');t(113,696,step===4?'PACK DISPENSED':jam?'SLOT LOCKED':'COLLECTION TRAY',19,step===4?'#90E8B0':white,700)
+t(477,456,'HOSTEL LOBBY',19,gray,700);t(477,511,'Block B',36,navy,700);t(477,558,'Guard desk nearby',22);t(477,598,'Cashless pickup',22);t(477,638,'Sealed packs only',22)
+r(820,123,550,654,navy,40);r(832,135,526,630,white,32);t(870,185,step>=5&&step<=7?'STORE OPS     /     ROUTE 04':'BLOCK B     /     STUDENT',18,green,700);t(1235,185,'23:40',19,navy,700)
+function title(v){t(870,249,v,34,navy,700)}
+function line(y,v,z=23){t(870,y,v,z,gray)}
+let id='B'+(sel+1),n=names[sel],q=qty[sel],p='₹'+price[sel]
+if(step===0){title('Scan to begin');for(let i=0;i<11;i++)for(let j=0;j<11;j++)if((i*j+i*5+j*3)%7<3||((i<3||i>7)&&j<3)||(i<3&&j>7))r(997+i*18,295+j*18,17,17,navy,0)
+line(552,'Demo QR   /   Hostel B • Lobby');line(599,'No real payments or orders',20);btn(652,'Simulate QR scan','start')}
+if(step===1){title('Available here');names.forEach((v,i)=>{let y=278+i*128;controls.push(['p'+i,1080,y+55]);s+='<g tabindex="0" role="button" style="cursor:pointer" onclick="act(\'p'+i+'\')">';r(870,y,451,115,pale);pack(883,y+18,i);t(960,y+36,v,23,navy,700);t(960,y+67,sub[i],19);t(960,y+94,qty[i]+' left',18,green,700);t(1246,y+37,'₹'+price[i],24,navy,700);s+='</g>'});line(710,'Tap a pack to review',20)}
+if(step===2){title(n);line(295,sub[sel]);line(345,['Contains wheat • check label','Contains peanuts • check label','Contains milk, oats • check label'][sel],21);r(870,379,451,2,pale);line(426,'Pack price                         '+p);line(477,'Delivery fee                      ₹0');t(870,540,'Total due                         '+p,26,navy,700);btn(579,'Choose again','back',gray);btn(658,'Simulate UPI payment  '+p,'pay')}
+if(step===3){title('Paid   '+p);line(307,'Single-use token   /   '+id);r(870,345,451,121,pale);t(990,427,'4 8 2 1',54,navy,700);line(524,'Confirm at the kiosk to dispense.');btn(580,'Dispense pack','vend');btn(659,'Test a failed drop','jam',gray)}
+if(step===4){title('Collect your pack');pack(876,292,sel,108,128);t(1012,340,n,26,navy,700);t(1012,384,p+'  •  Paid by UPI',22,green,700);line(494,id+'   /   '+(q+1)+' → '+q+' packs left');line(551,q<=3?'Low stock • refill queued':'Routine stock review');btn(650,'View store operations','ops',green)}
+if(step===5){title('Block B   /   '+id);line(306,n+'   •   '+q+' left');line(365,'Target 20    /    Add '+(20-q)+' packs');line(422,'Next campus run   •   07:00');line(482,'Guard   /   No incidents');line(548,'Stock owner   /   Partner store');btn(650,'Simulate product search','search',green)}
+if(step===6){title('search_products');line(301,'addressId    hostel_B_demo');line(348,'query           '+['thepla','chana','oat bar'][sel]);r(870,390,451,120,pale);t(890,434,'Mock match   /   '+n,23,navy,700);t(890,477,'Verify exact pack before loading',20);line(560,'No order placed through MCP',21);btn(647,'Simulate verified refill','load',green)}
+if(step===7){title('Refill complete');line(320,n);t(871,435,'20 / 20',75,green,700);line(510,'Batch checked   •   Slot '+id);line(563,'Route 04   /   Stop closed');btn(650,'Start over','reset')}
+if(step===8){title('Refund initiated');line(328,p+' to original payment method');line(394,id+' locked   /   Service ticket 18');line(453,'Token cancelled • No retry charge');btn(650,'Restart demo','reset')}
+return s+'</svg>'}
+
+document.addEventListener("keydown",e=>{if(["Enter"," "].includes(e.key))e.target.dispatchEvent(new MouseEvent("click"))});act("reset")</script></html>
